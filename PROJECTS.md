@@ -18,7 +18,7 @@ This file is the source of truth for the project queue.
 | P001 | Todo App | Web App | DONE | High |
 | P002 | Markdown Notes | Web App | DONE | High |
 | P003 | Pomodoro Timer | Web App | DONE | Medium |
-| P004 | URL Shortener | Web App | TODO | Medium |
+| P004 | URL Shortener | Web App | DONE | Medium |
 
 ---
 
@@ -208,7 +208,7 @@ No user accounts or backend are required.
 
 ## Status
 
-TODO
+DONE
 
 ## Goal
 
