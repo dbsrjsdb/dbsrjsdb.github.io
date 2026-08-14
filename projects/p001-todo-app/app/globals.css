@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #17211b;
+  --muted: #66736a;
+  --paper: #f8faf6;
+  --line: #dce5dc;
+  --accent: #286a4a;
+  --accent-soft: #e7f1e9;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #a6d5b5; outline-offset: 2px; }
