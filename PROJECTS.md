@@ -16,7 +16,7 @@ This file is the source of truth for the project queue.
 | ID | Name | Type | Status | Priority |
 |---|---|---|---|---|
 | P001 | Todo App | Web App | DONE | High |
-| P002 | Markdown Notes | Web App | TODO | High |
+| P002 | Markdown Notes | Web App | DONE | High |
 | P003 | Pomodoro Timer | Web App | TODO | Medium |
 | P004 | URL Shortener | Web App | TODO | Medium |
 
@@ -87,7 +87,7 @@ No authentication is required.
 
 ## Status
 
-TODO
+DONE
 
 ## Goal
 
