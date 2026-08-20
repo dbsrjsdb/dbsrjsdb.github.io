@@ -3,7 +3,7 @@
 name: StringToQR
 status: IN PROGRESS
 priority: 1
-progress: 65
+progress: 75
 -----------
 
 # StringToQR
@@ -64,15 +64,17 @@ Initial implementation.
 * Selected a plain HTML, CSS, and JavaScript implementation.
 * Added a client-side QR generation interface with text, size, format, and error-correction controls.
 * Added PNG/JPEG download support and empty-input handling.
+* Hardened option handling against invalid values and added accessible labels for generated output.
+* Added an image-element download fallback for browsers where QRCode.js does not expose a canvas.
 
 ## In Progress
 
-* Verify generated output across supported option combinations.
+* Verify generated output across supported option combinations in a browser.
 * Perform browser-level accessibility and responsive checks.
 
 ## Planned
 
-* Test generated QR codes with different text lengths and configuration combinations.
+* Test generated QR codes with different text lengths and configuration combinations, including decoding checks.
 * Document static deployment and the CDN dependency.
 
 ## Blocked
