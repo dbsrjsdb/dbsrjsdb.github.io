@@ -1,2 +1,0 @@
-import Database from "better-sqlite3"; import { mkdirSync } from "node:fs"; import { createApp } from "./app.js";
-const dataDirectory = process.env.DATA_DIR || "./data"; mkdirSync(dataDirectory, { recursive: true }); const database = new Database(`${dataDirectory}/urls.db`); const port = Number(process.env.PORT || 3000); const app = createApp(database); app.listen(port, () => console.log(`URL shortener listening on http://localhost:${port}`));

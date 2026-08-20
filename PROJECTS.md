@@ -1,276 +1,140 @@
 # PROJECTS.md
 
-This file is the source of truth for the project queue.
+## Purpose
 
-## Status
+This file defines how Codex manages the project queue.
 
-- TODO: not started
-- IN_PROGRESS: currently being implemented
-- DONE: completed and verified
-- BLOCKED: cannot be completed without additional information
+Individual project definitions live in:
 
----
+```text
+projects/*.md
+```
 
-# Project Queue
-
-| ID | Name | Type | Status | Priority |
-|---|---|---|---|---|
-| P001 | Todo App | Web App | DONE | High |
-| P002 | Markdown Notes | Web App | DONE | High |
-| P003 | Pomodoro Timer | Web App | DONE | Medium |
-| P004 | URL Shortener | Web App | DONE | Medium |
+Do not manually register projects in this file.
 
 ---
 
-# P001 — Todo App
+# Project Discovery
 
-## Status
+All files matching:
 
-DONE
+```text
+projects/*.md
+```
 
-## Goal
+are projects.
 
-Build a simple personal todo application.
+Each project file contains its own:
 
-## Stack
+* Name
+* Status
+* Priority
+* Goal
+* Requirements
+* Acceptance criteria
+* Progress
+* Implementation notes
 
-- Next.js
-- TypeScript
-- Tailwind CSS
-
-## Features
-
-### Todo Management
-
-- Create a todo.
-- Edit a todo.
-- Delete a todo.
-- Mark a todo as completed.
-- Unmark a completed todo.
-
-### Filtering
-
-Support:
-
-- All
-- Active
-- Completed
-
-### Persistence
-
-Todos must persist after restarting the application.
-
-Local browser storage is sufficient.
-
-## UI
-
-- Clean and minimal interface.
-- Responsive layout.
-- Usable on desktop and mobile.
-- Show an appropriate empty state when there are no todos.
-
-## Completion Criteria
-
-- All specified features work.
-- Todos persist after browser refresh.
-- Application builds successfully.
-- Main user flow works without runtime errors.
-
-## Notes
-
-Keep the implementation simple.
-No authentication is required.
+The project files are the project database.
 
 ---
 
-# P002 — Markdown Notes
+# Project Status
 
-## Status
+Projects use one of these statuses:
 
-DONE
+* `PLANNED` — waiting in the queue.
+* `IN PROGRESS` — currently being worked on.
+* `BLOCKED` — cannot proceed because of an unresolved blocker.
+* `ON HOLD` — intentionally paused.
+* `COMPLETE` — finished.
 
-## Goal
-
-Build a simple application for creating and editing Markdown notes.
-
-## Stack
-
-- React
-- TypeScript
-
-## Features
-
-### Notes
-
-- Create a note.
-- Edit a note.
-- Delete a note.
-- Select an existing note.
-- Persist notes locally.
-
-### Editor
-
-- Markdown text editor.
-- Live Markdown preview.
-
-### Search
-
-Allow users to search notes by title and content.
-
-## UI
-
-- Desktop: note list on the left, editor and preview on the right.
-- Mobile: allow switching between note list and editor.
-- Show an empty state when no notes exist.
-
-## Completion Criteria
-
-- Notes can be created, edited, deleted, and selected.
-- Markdown preview updates when content changes.
-- Notes survive application restart.
-- Search works.
-- Application builds successfully.
-
-## Notes
-
-No backend is required.
-Use browser storage.
+Normally there should be only one `IN PROGRESS` project.
 
 ---
 
-# P003 — Pomodoro Timer
+# Project Priority
 
-## Status
+Each project has a numeric priority.
 
-DONE
+Lower numbers mean higher priority.
 
-## Goal
+For example:
 
-Build a simple Pomodoro timer for focused work.
+```text
+priority: 1
+priority: 2
+priority: 3
+```
 
-## Stack
-
-- React
-- TypeScript
-
-## Features
-
-### Timer
-
-Default cycle:
-
-- 25 minutes work
-- 5 minutes short break
-- 15 minutes long break
-
-The user must be able to:
-
-- Start
-- Pause
-- Resume
-- Reset
-
-### Sessions
-
-Track completed work sessions during the current day.
-
-### Notifications
-
-Notify the user when a timer reaches zero.
-
-## UI
-
-Display:
-
-- current mode
-- remaining time
-- start/pause button
-- reset button
-- completed session count
-
-## Completion Criteria
-
-- Timer counts down correctly.
-- Pause and resume work correctly.
-- Reset works correctly.
-- Work/break transitions work.
-- Completed sessions are counted.
-- Application builds successfully.
-
-## Notes
-
-Keep the application intentionally simple.
-No user accounts or backend are required.
+Project `1` should normally be selected before project `2`.
 
 ---
 
-# P004 — URL Shortener
+# Starting a Project
 
-## Status
+When the user explicitly names a project:
 
-DONE
+1. Find the matching file in `projects/`.
+2. Read the entire project definition.
+3. Verify the repository state.
+4. Change its status to `IN PROGRESS`.
+5. Begin implementation.
 
-## Goal
+When the user says:
 
-Build a small URL shortening service.
+> Start the next project.
 
-## Stack
+Select the highest-priority project whose status is `PLANNED`.
 
-- Node.js
-- TypeScript
-- Express
-- SQLite
+Do not start a `PLANNED` project automatically during a normal Bootstrap unless the user explicitly asks to start a project.
 
-## Features
+---
 
-### Create Short URL
+# Continuing a Project
 
-User provides a long URL.
+When bootstrapping a session:
 
-The application generates a short identifier.
+1. Find the `IN PROGRESS` project.
+2. Read its project file.
+3. Compare documented progress with the actual repository.
+4. Determine the next meaningful task.
+5. Continue implementation.
 
-### Redirect
+Do not restart completed work.
 
-Opening the short URL redirects to the original URL.
+---
 
-### History
+# Completing a Project
 
-Provide an endpoint that lists created URLs.
+When all requirements and acceptance criteria are satisfied:
 
-Include:
+1. Set status to `COMPLETE`.
+2. Set progress to `100%`.
+3. Record completed work.
+4. Record important final decisions.
+5. Record any remaining non-blocking future work.
 
-- short URL
-- original URL
-- creation time
-- redirect count
+Do not automatically start another project unless the user asks.
 
-### Validation
+---
 
-Reject invalid URLs.
+# Adding a Project
 
-## API
+To add a new project, create one file:
 
-Implement:
+```text
+projects/<project-name>.md
+```
 
-`POST /api/urls`
+No other file needs to be modified.
 
-`GET /api/urls`
+---
 
-`GET /:shortCode`
+# Documentation Rules
 
-## Completion Criteria
+Keep project-specific information inside the project file.
 
-- URLs can be shortened.
-- Short URLs redirect correctly.
-- Redirect count increases after redirects.
-- URL history works.
-- Invalid URLs are rejected.
-- Data persists after restarting the server.
-- Tests cover the main API behavior.
-- Application builds successfully.
+Do not duplicate project details in this file.
 
-## Notes
-
-Authentication is not required.
-SQLite is sufficient.
-Keep the API implementation simple.
+This file should remain a stable set of queue-management rules.
