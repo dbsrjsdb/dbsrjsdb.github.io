@@ -1,9 +1,9 @@
 ---
 
 name: CellularAutomataLab
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # CellularAutomataLab
@@ -41,33 +41,31 @@ Users need a straightforward way to experiment with elementary cellular automata
 
 ## Acceptance Criteria
 
-* [ ] The core cellular automata lab workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core cellular automata lab workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Complete: validated static browser implementation.
 
 ## Completed
 
-* None.
+* Implemented elementary Wolfram-rule generation over a 120-cell row and 72-generation canvas.
+* Added rule, seed, speed, run/step/reset controls, editable first-row cells, binary rule display, generation status, accessible canvas input, and responsive layout.
 
 ## In Progress
 
-* None.
+* None; implementation and validation are complete.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None.
 
 ## Blocked
 
@@ -75,8 +73,8 @@ Initial implementation.
 
 ## Known Limitations
 
-* Specific framework, hosting provider, and optional dependencies are TBD.
-* Browser capabilities and file/input size limits may constrain some operations.
+* The lab renders a fixed 120×72 generation field and uses one-dimensional wraparound neighbors.
+* Generation state is held in memory and is not persisted.
 * No backend or persistent cross-device storage is planned unless requirements change.
 
 ## Engineering Decisions
@@ -89,4 +87,3 @@ Initial implementation.
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-

@@ -21,6 +21,17 @@
         </p>
       </header>
 
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Start here</p>
+            <h2 id="featured-heading">Featured</h2>
+          </div>
+          <p class="section-note">A few especially fun places to begin</p>
+        </div>
+        <div id="featured-grid" class="app-grid featured-grid"></div>
+      </section>
+
       <section class="apps-section" aria-labelledby="apps-heading">
         <div class="section-heading">
           <div>
@@ -29,7 +40,18 @@
           </div>
           <p id="app-count" class="app-count" aria-live="polite"></p>
         </div>
+        <div class="app-controls" aria-label="Filter applications">
+          <label class="search-label" for="app-search">Search projects</label>
+          <input
+            id="app-search"
+            type="search"
+            placeholder="Search by name or description"
+            autocomplete="off"
+          />
+          <div id="category-filters" class="category-filters" role="group" aria-label="Project categories"></div>
+        </div>
         <div id="app-grid" class="app-grid"></div>
+        <p id="empty-state" class="empty-state" hidden>No projects match that search.</p>
       </section>
     </main>
 

@@ -1,9 +1,9 @@
 ---
 
 name: JSPlaygroundHub
-status: IN PROGRESS
+status: COMPLETE
 priority: 1
-progress: 60
+progress: 100
 -----------
 
 # JSPlaygroundHub
@@ -41,36 +41,38 @@ My independently developed web applications are distributed across different pro
 
 ## Acceptance Criteria
 
-* [ ] The hub page displays the JSPlaygroundHub title and introduction.
-* [ ] Applications are displayed in a clear, responsive layout.
-* [ ] Each application has a working link to its corresponding web app.
-* [ ] Application entries can be added or updated without significant changes to the page structure.
-* [ ] The page works on common desktop and mobile viewport sizes.
-* [ ] The site can be built and deployed entirely as static files.
-* [ ] Relevant tests and basic accessibility checks pass.
-* [ ] Required documentation is updated.
+* [x] The hub page displays the JSPlaygroundHub title and introduction.
+* [x] Applications are displayed in a clear, responsive layout.
+* [x] Each application has a working link to its corresponding web app.
+* [x] Application entries can be added or updated without significant changes to the page structure.
+* [x] The page works on common desktop and mobile viewport sizes.
+* [x] The site can be built and deployed entirely as static files.
+* [x] Relevant tests and basic accessibility checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Initial implementation complete.
 
 ## Completed
 
 * Selected the plain HTML, CSS, and JavaScript implementation approach.
 * Created the initial responsive static hub page.
 * Separated application entries into JavaScript metadata for easier maintenance.
-* Added an initial `StringToQR` entry using `TBD` for its unavailable destination.
+* Added metadata and working relative links for all 100 available applications (`001` through `100`).
+* Categorized the full collection into images/design, utilities, planning/focus, text/data, games, developer tools, creative/visual, and audio/simulation groups.
+* Added a featured section above the searchable collection for selected starting points.
+* Added search and category filtering so the expanded collection remains easy to browse.
+* Documented the static-directory link convention and metadata workflow for future application entries.
+* Verified JavaScript syntax, complete target link coverage, static rendering, and responsive layout.
 
 ## In Progress
 
-* Add and verify links as the application projects become available.
-* Perform browser-level accessibility and responsive checks.
+* None.
 
 ## Planned
 
-* Add deployment and maintenance documentation.
-* Replace `TBD` destinations with working application URLs.
-* Test links, responsiveness, accessibility, and static deployment.
+* None for the initial scope.
 
 ## Blocked
 
@@ -78,8 +80,7 @@ Initial implementation.
 
 ## Known Limitations
 
-* The initial application list is TBD.
-* Hosting provider and deployment configuration are TBD.
+* Hosting provider and deployment configuration are TBD; a repository-root `index.html` now forwards GitHub Pages visitors to the hub, while the project folders remain available as static files.
 * No backend or database will be available, so application metadata will be maintained in the site's source files.
 
 ## Engineering Decisions
@@ -89,6 +90,7 @@ Initial implementation.
 * React and Vite may be used instead if the number of applications or UI requirements makes component-based rendering and a build pipeline worthwhile.
 * Application information should be separated from the presentation structure where practical, making the hub easier to maintain as more applications are added.
 * The first implementation uses one static HTML entry point, one stylesheet, and one JavaScript data/rendering module; this keeps deployment build-free while allowing cards to be maintained as metadata.
+* Application URLs are relative to the repository's `projects/` static layout, allowing the hub and linked applications to be deployed together without a backend.
 
 ## Notes
 

@@ -1,9 +1,9 @@
 ---
 
 name: QRCodeReader
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # QRCodeReader
@@ -41,22 +41,27 @@ Users need a straightforward way to drop an image containing a QR code and decod
 
 ## Acceptance Criteria
 
-* [ ] The core qr code reader workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core qr code reader workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Initial implementation complete.
 
 ## Completed
 
-* None.
+* Selected a plain HTML, CSS, and JavaScript implementation with jsQR 1.4.0 from jsDelivr.
+* Added image file selection and drag-and-drop QR decoding entirely in the browser.
+* Added local image preview, decoded text output, conditional link opening, copy action, and reset behavior.
+* Added clear feedback for empty state, invalid file types, oversized files, unreadable images, missing QR codes, and decoder-load failures.
+* Added responsive layouts, visible focus states, semantic labels, live status messaging, and output labelling.
+* Verified the workflow with a generated QR image, invalid input, reset, accessibility, and mobile checks in headless Chromium.
 
 ## In Progress
 
@@ -64,10 +69,7 @@ Initial implementation.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None for the initial scope.
 
 ## Blocked
 
@@ -89,4 +91,3 @@ Initial implementation.
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-

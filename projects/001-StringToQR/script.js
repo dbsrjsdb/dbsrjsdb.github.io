@@ -97,11 +97,21 @@ downloadButton.addEventListener("click", () => {
   const canvas = latestCanvas || image;
   if (!canvas) return;
 
-  if (canvas instanceof HTMLImageElement && format === "png") {
+  const triggerDownload = (href) => {
     const link = document.createElement("a");
     link.download = `string-to-qr.${format}`;
-    link.href = canvas.src;
+    link.href = href;
+    link.style.display = "none";
+    document.body.append(link);
     link.click();
+    link.remove();
+    if (href.startsWith("blob:")) {
+      window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+    }
+  };
+
+  if (canvas instanceof HTMLImageElement && format === "png") {
+    triggerDownload(canvas.src);
     return;
   }
 
@@ -116,11 +126,7 @@ downloadButton.addEventListener("click", () => {
   }
   downloadCanvas.toBlob((blob) => {
     if (!blob) return;
-    const link = document.createElement("a");
-    link.download = `string-to-qr.${format}`;
-    link.href = URL.createObjectURL(blob);
-    link.click();
-    URL.revokeObjectURL(link.href);
+    triggerDownload(URL.createObjectURL(blob));
   }, `image/${format}`);
 });
 

@@ -1,9 +1,9 @@
 ---
 
 name: UnicodeInspector
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # UnicodeInspector
@@ -41,14 +41,14 @@ Users need a straightforward way to type characters and inspect code points, UTF
 
 ## Acceptance Criteria
 
-* [ ] The core unicode inspector workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core unicode inspector workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
@@ -56,7 +56,10 @@ Initial implementation.
 
 ## Completed
 
-* None.
+* Selected a dependency-free HTML, CSS, and JavaScript implementation using `Array.from` and `TextEncoder`.
+* Implemented code point, hexadecimal, decimal, UTF-8 byte, and readable-name columns, sample/copy/clear actions, counts, and empty-input feedback.
+* Added safe table rendering, responsive styling, semantic labels, visible focus states, live status output, and documentation.
+* Validated JavaScript syntax, whitespace, static loading, representative Unicode code points and UTF-8 bytes, accessibility attributes, and mobile rendering.
 
 ## In Progress
 
@@ -64,10 +67,7 @@ Initial implementation.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None for the initial scope.
 
 ## Blocked
 
@@ -89,4 +89,3 @@ Initial implementation.
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-

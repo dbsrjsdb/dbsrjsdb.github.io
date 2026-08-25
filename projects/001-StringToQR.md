@@ -1,9 +1,9 @@
 ---
 
 name: StringToQR
-status: IN PROGRESS
+status: COMPLETE
 priority: 1
-progress: 75
+progress: 100
 -----------
 
 # StringToQR
@@ -42,7 +42,7 @@ Users sometimes need to quickly turn text into a QR code without using a larger 
 ## Acceptance Criteria
 
 * [x] The user can enter arbitrary text into the application.
-* [ ] The application generates a valid QR code representing the entered text.
+* [x] The application generates a valid QR code representing the entered text.
 * [x] The user can select the image output format.
 * [x] The user can select the QR-code pixel size.
 * [x] The user can select the error-correction percentage/level.
@@ -52,12 +52,12 @@ Users sometimes need to quickly turn text into a QR code without using a larger 
 * [x] Empty input is handled with a clear and useful message.
 * [x] The application works without a server or backend.
 * [x] The interface includes responsive desktop and mobile layouts.
-* [ ] Relevant tests and basic accessibility checks pass.
+* [x] Relevant tests and basic accessibility checks pass.
 * [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Initial implementation complete.
 
 ## Completed
 
@@ -66,16 +66,18 @@ Initial implementation.
 * Added PNG/JPEG download support and empty-input handling.
 * Hardened option handling against invalid values and added accessible labels for generated output.
 * Added an image-element download fallback for browsers where QRCode.js does not expose a canvas.
+* Hardened downloads by attaching the download anchor before clicking and delaying blob URL cleanup.
+* Verified QR generation and decoded the generated output back to the entered URL in headless Chromium.
+* Verified PNG/JPEG output, option changes, empty input handling, invalid-option normalization, and mobile layout in headless Chromium.
+* Completed basic accessibility checks for labelled controls, live status messaging, and generated-output labelling.
 
 ## In Progress
 
-* Verify generated output across supported option combinations in a browser.
-* Perform browser-level accessibility and responsive checks.
+* None.
 
 ## Planned
 
-* Test generated QR codes with different text lengths and configuration combinations, including decoding checks.
-* Document static deployment and the CDN dependency.
+* None for the initial scope.
 
 ## Blocked
 

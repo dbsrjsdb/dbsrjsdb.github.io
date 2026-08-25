@@ -1,9 +1,9 @@
 ---
 
 name: PosterMaker
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # PosterMaker
@@ -41,22 +41,28 @@ Users need a straightforward way to image + headline + typography controls with 
 
 ## Acceptance Criteria
 
-* [ ] The core poster maker workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core poster maker workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Initial implementation complete.
 
 ## Completed
 
-* None.
+* Selected a plain HTML, CSS, and JavaScript implementation with Canvas APIs.
+* Added local image upload with cover-fit background rendering.
+* Added headline wrapping, font family, text size, alignment, text color, and overlay controls.
+* Added live poster preview, PNG export, reset behavior, validation, and live status feedback.
+* Added responsive layouts, visible focus states, semantic labels, and preview labelling.
+* Added development and usage documentation.
+* Verified static loading, poster controls, responsive viewport behavior, and accessibility markers in Chromium.
 
 ## In Progress
 
@@ -64,10 +70,7 @@ Initial implementation.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None for the initial scope.
 
 ## Blocked
 
@@ -85,8 +88,9 @@ Initial implementation.
 * Prefer a small dependency footprint and static deployment.
 * Keep the primary workflow visible and focused rather than adding unrelated features.
 * Use progressive enhancement where practical so the core utility remains understandable and maintainable.
+* Render a fixed 600×800 poster canvas and wrap headline text to preserve readable margins.
+* Keep all image data in the browser and cap source files at 20 MB.
 
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-

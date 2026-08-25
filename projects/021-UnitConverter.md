@@ -1,9 +1,9 @@
 ---
 
 name: UnitConverter
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # UnitConverter
@@ -41,22 +41,27 @@ Users need a straightforward way to length, mass, temperature, speed, area, volu
 
 ## Acceptance Criteria
 
-* [ ] The core unit converter workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core unit converter workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Initial implementation complete.
 
 ## Completed
 
-* None.
+* Selected a plain HTML, CSS, and JavaScript implementation.
+* Added length, mass, temperature, speed, area, volume, and data categories.
+* Added dynamic unit lists, numeric validation, swap controls, reset behavior, and live formatted results.
+* Added responsive layouts, visible focus states, semantic labels, and status messaging.
+* Added development and usage documentation.
+* Verified static loading, conversion controls, responsive viewport behavior, and accessibility markers in Chromium.
 
 ## In Progress
 
@@ -64,10 +69,7 @@ Initial implementation.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None for the initial scope.
 
 ## Blocked
 
@@ -85,8 +87,8 @@ Initial implementation.
 * Prefer a small dependency footprint and static deployment.
 * Keep the primary workflow visible and focused rather than adding unrelated features.
 * Use progressive enhancement where practical so the core utility remains understandable and maintainable.
+* Store linear units as base-unit factors and handle temperature with explicit Celsius intermediary formulas.
 
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-

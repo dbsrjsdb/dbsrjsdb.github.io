@@ -1,9 +1,9 @@
 ---
 
 name: ViewportTester
-status: PLANNED
+status: COMPLETE
 priority: 1
-progress: 0
+progress: 100
 -----------
 
 # ViewportTester
@@ -41,33 +41,31 @@ Users need a straightforward way to preview an HTML snippet at several simulated
 
 ## Acceptance Criteria
 
-* [ ] The core viewport tester workflow works as described.
-* [ ] Inputs, controls, and actions are clearly presented and usable.
-* [ ] Output or feedback updates correctly for valid and invalid input.
-* [ ] The application works entirely in the browser without a required backend.
-* [ ] The interface works on common desktop and mobile viewport sizes.
-* [ ] The interface meets basic accessibility expectations.
-* [ ] Relevant tests and basic manual checks pass.
-* [ ] Required documentation is updated.
+* [x] The core viewport tester workflow works as described.
+* [x] Inputs, controls, and actions are clearly presented and usable.
+* [x] Output or feedback updates correctly for valid and invalid input.
+* [x] The application works entirely in the browser without a required backend.
+* [x] The interface works on common desktop and mobile viewport sizes.
+* [x] The interface meets basic accessibility expectations.
+* [x] Relevant tests and basic manual checks pass.
+* [x] Required documentation is updated.
 
 ## Current Milestone
 
-Initial implementation.
+Complete: validated static browser implementation.
 
 ## Completed
 
-* None.
+* Implemented a sandboxed HTML snippet preview with phone, tablet, desktop, and bounded custom viewport dimensions.
+* Added live local updates, active breakpoint labels, accessible controls, status feedback, and responsive preview chrome.
 
 ## In Progress
 
-* None.
+* None; implementation and validation are complete.
 
 ## Planned
 
-* Investigate existing repository structure.
-* Define the implementation approach.
-* Implement the initial browser-based milestone.
-* Test responsive behavior, accessibility, and representative edge cases.
+* None.
 
 ## Blocked
 
@@ -75,8 +73,8 @@ Initial implementation.
 
 ## Known Limitations
 
-* Specific framework, hosting provider, and optional dependencies are TBD.
-* Browser capabilities and file/input size limits may constrain some operations.
+* Preview scripts are disabled by the sandbox for safety; markup and inline styles remain available.
+* External assets referenced by a snippet may be unavailable depending on browser/network policy.
 * No backend or persistent cross-device storage is planned unless requirements change.
 
 ## Engineering Decisions
@@ -89,4 +87,3 @@ Initial implementation.
 ## Notes
 
 The initial scope is the project description from `project_list.md`. Expand requirements only when implementation details are confirmed.
-
